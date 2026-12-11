@@ -1,13 +1,8 @@
-import {readFileSync} from 'fs';
-import {fileURLToPath} from 'url';
-import {dirname, join} from 'path';
+import { readFile } from './readFile.js';
 import { parseTxtFile } from './parseTxtFile.js'
 
 export function getParsedInput(filename) {
-    const __filename = fileURLToPath(import.meta.url);
-    const __dirname = dirname(__filename);
-
-    const input = readFileSync(join(__dirname, './input', `${filename}.txt`), 'utf-8');
+    const input = readFile(filename);
     const parsedInput = parseTxtFile(input);
 
     return parsedInput;
